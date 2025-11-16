@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Camera Test</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #1a1a1a;
+            color: white;
+        }
+        video {
+            width: 640px;
+            height: 480px;
+            background: #000;
+            border: 2px solid #4ade80;
+            display: block;
+            margin: 20px 0;
+        }
+        button {
+            padding: 15px 30px;
+            font-size: 16px;
+            background: #4ade80;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            cursor: pointer;
+            margin: 10px;
+        }
+        button:hover {
+            background: #22c55e;
+        }
+        #status {
+            padding: 10px;
+            margin: 10px 0;
+            background: rgba(255,255,255,0.1);
+            border-radius: 5px;
+        }
+        .error {
+            background: rgba(255,0,0,0.2);
+            color: #ff6b6b;
+        }
+        .success {
+            background: rgba(0,255,0,0.2);
+            color: #4ade80;
+        }
+    </style>
+</head>
+<body>
+    <h1>Camera Test Page</h1>
+    <div id="status">Click "Start Camera" to test your camera</div>
+    <button onclick="testCamera()">Start Camera</button>
+    <button onclick="stopCamera()">Stop Camera</button>
+    <br>
+    <video id="testVideo" autoplay playsinline></video>
+    
+    <script>
+        let currentStream = null;
+        
+        function updateStatus(message, isError = false) {
+            const status = document.getElementById('status');
+            status.textContent = message;
+            status.className = isError ? 'error' : 'success';
+            console.log(message);
+        }
+        
+        function testCamera() {
+            updateStatus('Testing camera access...');
+            
+            // Check if API is available
+            if (!navigator.mediaDevices || !navigator.mediaDevices.getUserMedia) {
+                updateStatus('ERROR: Camera API not available. Use Chrome, Firefox, Edge, or Safari.', true);
+                return;
+            }
+            
+            // Request camera
+            navigator.mediaDevices.getUserMedia({ video: true })
+                .then(stream => {
+                    currentStream = stream;
+                    const video = document.getElementById('testVideo');
+                    video.srcObject = stream;
+                    video.play();
+                    updateStatus('SUCCESS: Camera is working! You should see your video above.');
+                })
+                .catch(error => {
+                    let errorMsg = 'ERROR: ';
+                    if (error.name === 'NotAllowedError') {
+                        errorMsg += 'Camera permission denied. Please allow camera access.';
+                    } else if (error.name === 'NotFoundError') {
+                        errorMsg += 'No camera found.';
+                    } else if (error.name === 'NotReadableError') {
+                        errorMsg += 'Camera is being used by another app.';
+                    } else {
+                        errorMsg += error.message;
+                    }
+                    updateStatus(errorMsg, true);
+                });
+        }
+        
+        function stopCamera() {
+            if (currentStream) {
+                currentStream.getTracks().forEach(track => track.stop());
+                currentStream = null;
+                const video = document.getElementById('testVideo');
+                video.srcObject = null;
+                updateStatus('Camera stopped.');
+            }
+        }
+        
+        // Auto-test on load
+        window.addEventListener('load', () => {
+            setTimeout(testCamera, 500);
+        });
+    </script>
+</body>
+</html>
+

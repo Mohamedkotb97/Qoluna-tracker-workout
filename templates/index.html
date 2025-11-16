@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Qoluna-tracker-workout - Smart Workout Monitoring</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <div class="header">
+            <img src="{{ url_for('logo', filename='1.jpg') }}" alt="QOLUNA Logo" class="logo">
+            <h1 class="app-name">Qoluna-tracker-workout</h1>
+            <p class="subtitle">Real-Time Smart Workout Monitoring</p>
+        </div>
+
+        <div class="workout-selection">
+            <h2>Select Your Workout</h2>
+            <div class="workout-grid">
+                <div class="workout-card" data-workout="bicep">
+                    <div class="workout-icon">💪</div>
+                    <h3>Bicep Curls</h3>
+                    <p>Track your bicep curl repetitions</p>
+                </div>
+                <div class="workout-card" data-workout="pushup">
+                    <div class="workout-icon">🏋️</div>
+                    <h3>Push-ups</h3>
+                    <p>Monitor your push-up form</p>
+                </div>
+                <div class="workout-card" data-workout="squat">
+                    <div class="workout-icon">🦵</div>
+                    <h3>Squats</h3>
+                    <p>Count your squat repetitions</p>
+                </div>
+                <div class="workout-card" data-workout="plank">
+                    <div class="workout-icon">🧘</div>
+                    <h3>Plank</h3>
+                    <p>Hold your plank position</p>
+                </div>
+            </div>
+
+            <div class="target-input-container" id="targetContainer" style="display: none;">
+                <label for="targetInput">Enter Your Target:</label>
+                <input type="number" id="targetInput" placeholder="Enter target..." min="1">
+                <span id="targetUnit">reps</span>
+            </div>
+
+            <button class="start-btn" id="startBtn" disabled>Start Workout</button>
+        </div>
+    </div>
+
+    <script src="{{ url_for('static', filename='main.js') }}"></script>
+</body>
+</html>
+
